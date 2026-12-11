@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BimBum — Menü</title>
+<meta name="description" content="BimBum · Esra'nın Mutfağından — menü / menu / меню / Speisekarte / 菜单">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #e94c84;        /* линии, сердечки-разделители */
+    --pink-ribbon: #fbb6cd;
+    --pink-tail: #f49dbd;
+    --pink-pale: #fde4ee;
+    --ink: #1b1416;
+    --muted: #7d6870;
+    --script: "Lobster", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --serif: "Lora", Georgia, "PingFang SC", "Noto Serif SC", serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font: 19px/1.3 var(--serif);
+    -webkit-text-size-adjust: 100%;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  /* картинки из плаката: белый фон «растворяется» в странице и в розовых лентах */
+  .ink { mix-blend-mode: darken; }
+  .page { max-width: 1000px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- языки ---------- */
+  .langs {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+    padding: calc(8px + env(safe-area-inset-top)) 6px 8px;
+    background: rgba(255,255,255,.93);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--pink-ribbon);
+  }
+  .langs button {
+    font: 600 13px/1 system-ui, -apple-system, sans-serif;
+    color: #c2185b; background: #fff;
+    border: 2px solid var(--pink-ribbon); border-radius: 999px;
+    padding: 7px 9px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .langs .flag { font-size: 16px; line-height: 1; }
+  .langs button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+  /* ---------- шапка ---------- */
+  .brand {
+    text-align: center; margin: 14px 0 0;
+    font: 400 clamp(44px, 13vw, 76px)/1 var(--script); color: var(--pink);
+    text-shadow: 2px 2px 0 var(--pink-ribbon);
+  }
+  .brand .h { font-size: .42em; vertical-align: .55em; margin: 0 .25em; }
+  .top {
+    display: grid; grid-template-columns: 1fr 2.9fr 1fr; align-items: center; gap: 2%;
+    padding-top: 14px;
+  }
+  .menu-row {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    margin: 2px 0 6px;
+  }
+  .banner {
+    position: relative; z-index: 0;
+    font: 400 clamp(34px, 9vw, 64px)/1 var(--script); color: var(--ink);
+    padding: .16em .55em .22em;
+    background: url(img/ribbon.svg) center / 100% 100% no-repeat;
+    margin: 0 18px; white-space: nowrap; text-align: center;
+  }
+  .banner::before, .banner::after {          /* загнутые концы ленты */
+    content: ""; position: absolute; z-index: -1; top: 22%; width: 34px; height: 78%;
+    background: var(--pink-tail);
+  }
+  .banner::before { left: -22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%); }
+  .banner::after  { right: -22px; clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%); }
+  .sub { text-align: center; color: var(--muted); font-style: italic; font-size: 16px; margin: 0 0 4px; }
+
+  /* ---------- колонки как на плакате ---------- */
+  .cols { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .col + .col { border-left: 2px solid var(--pink); padding-left: 22px; margin-left: 6px; }
+    .col:first-child { padding-right: 18px; }
+  }
+  @media (min-width: 760px) { .only-mobile { display: none !important; } }
+
+  /* ---------- разделы ---------- */
+  section h2 {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 6px 0 8px; padding: 4px 6px;
+    font: 400 clamp(30px, 8.4vw, 42px)/1.05 var(--script); color: var(--ink);
+    background: url(img/ribbon.svg) center / 100% 100% no-repeat;
+    text-align: center;
+  }
+  section h2 img { width: 54px; flex: none; }
+  section h2 .t { flex: 0 1 auto; }
+  .note { text-align: center; color: var(--muted); font-style: italic; font-size: 15px; margin: -4px 0 6px; }
+  ul { list-style: none; margin: 0; padding: 0 0 0 4px; }
+  li { display: flex; align-items: flex-start; gap: 12px; padding: 5px 0; }
+  li .fl { width: 22px; flex: none; margin-top: 3px; }
+  li .txt { flex: 1; min-width: 0; }
+  li .name { font-size: 20px; }
+  li .tr-sub { display: block; font-size: 15px; color: var(--muted); font-style: italic; line-height: 1.25; }
+  li .price { flex: none; white-space: nowrap; font-size: 20px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+
+  /* сердечко на линии между разделами */
+  .divider { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; color: var(--pink); }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 2px; background: var(--pink); }
+  .divider svg { width: 26px; height: 24px; flex: none; }
+
+  /* ---------- контакты ---------- */
+  .contacts {
+    display: grid; grid-template-columns: 1fr; margin: 22px 0 12px;
+    border: 3px solid var(--pink); border-radius: 40px; background: var(--pink-pale);
+    overflow: hidden;
+  }
+  .contacts a {
+    display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+    color: var(--ink); text-decoration: none;
+    font: 400 22px/1.15 var(--script);
+  }
+  .contacts a + a { border-top: 2px solid var(--pink); }
+  .contacts img { width: 44px; flex: none; }
+  .contacts a:last-child img { width: 62px; }
+  .contacts .lbl { display: block; font-size: 17px; color: #6b4a57; }
+  @media (min-width: 760px) {
+    .contacts { grid-template-columns: 1fr 1fr; }
+    .contacts a + a { border-top: 0; border-left: 2px solid var(--pink); }
+  }
+
+  /* ---------- низ ---------- */
+  .bottom {
+    display: grid; grid-template-columns: minmax(36px, .8fr) 5fr minmax(36px, .8fr); align-items: center; gap: 2%;
+    padding: 4px 0 calc(24px + env(safe-area-inset-bottom));
+  }
+  .bottom .banner {
+    font-size: clamp(18px, 4.8vw, 36px); line-height: 1.15; white-space: normal; margin: 0 14px;
+    text-transform: uppercase; padding: .35em .6em .4em;
+  }
+</style>
+</head>
+<body>
+
+<div class="langs" id="langs" role="group" aria-label="Language"></div>
+
+<main class="page">
+  <header>
+    <p class="brand"><span class="h">♡</span>BimBum<span class="h">♡</span></p>
+    <div class="top">
+      <img class="ink" src="img/hat.jpg" alt="">
+      <img class="ink" src="img/title.jpg" alt="Esra'nın Mutfağından">
+      <img class="ink" src="img/forkspoon.jpg" alt="">
+    </div>
+    <div class="menu-row">
+      <img class="ink" src="img/menu-left.jpg" alt="">
+      <div class="banner" id="menuWord">Menü</div>
+      <img class="ink" src="img/menu-right.jpg" alt="">
+    </div>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="cols">
+    <div class="col" id="colL"></div>
+    <div class="col" id="colR"></div>
+  </div>
+
+  <div class="contacts">
+    <a href="tel:+905387769256">
+      <img class="ink" src="img/phone.png" alt="">
+      <span><span class="lbl" id="lblPhone"></span>0538 776 92 56</span>
+    </a>
+    <a href="tel:+902526121317">
+      <img class="ink" src="img/scooter.png" alt="">
+      <span><span class="lbl" id="lblDelivery"></span>0252 612 13 17</span>
+    </a>
+  </div>
+
+  <footer class="bottom">
+    <img class="ink" src="img/heart-bl.jpg" alt="">
+    <div class="banner"><span>Esra'nın Mutfağından</span><br><span id="bye"></span></div>
+    <img class="ink" src="img/heart-br.jpg" alt="">
+  </footer>
+</main>
+
+<script>
+const LANGS = [
+  { code: "tr", flag: "🇹🇷", label: "TR" },
+  { code: "en", flag: "🇬🇧", label: "EN" },
+  { code: "ru", flag: "🇷🇺", label: "RU" },
+  { code: "de", flag: "🇩🇪", label: "DE" },
+  { code: "zh", flag: "🇨🇳", label: "中文" }
+];
+const FALLBACK = "en";
+
+const UI = {
+  tr: { sub: "",                    menu: "Menü",        phone: "Tel",     delivery: "Servis paket",              bye: "Hayırlı günler" },
+  en: { sub: "From Esra's Kitchen", menu: "Menu",        phone: "Phone",   delivery: "Delivery & takeaway",       bye: "Have a nice day" },
+  ru: { sub: "С кухни Эсры",        menu: "Меню",        phone: "Телефон", delivery: "Доставка и еда с собой",    bye: "Хорошего дня" },
+  de: { sub: "Aus Esras Küche",     menu: "Speisekarte", phone: "Telefon", delivery: "Lieferung & zum Mitnehmen", bye: "Einen schönen Tag" },
+  zh: { sub: "Esra 的厨房",          menu: "菜单",         phone: "电话",     delivery: "外卖与打包",                  bye: "祝您愉快" }
+};
+
+// col: колонка на широком экране (как на плакате); icons: картинки по краям ленты.
+// Название блюда по-турецки (tr) + перевод/пояснение на других языках.
+const MENU = [
+  {
+    col: "L", icons: ["soup-l", "soup-r"],
+    title: { tr: "Çorbalar", en: "Soups", ru: "Супы", de: "Suppen", zh: "汤品" },
+    items: [
+      { tr: "Yayla çorbası", en: "Yogurt soup with rice and mint", ru: "Йогуртовый суп с рисом и мятой", de: "Joghurtsuppe mit Reis und Minze", zh: "酸奶米汤（配薄荷）" },
+      { tr: "Mercimek çorbası", en: "Lentil soup", ru: "Чечевичный суп", de: "Linsensuppe", zh: "扁豆汤" },
+      { tr: "Tavuk çorbası", en: "Chicken soup", ru: "Куриный суп", de: "Hühnersuppe", zh: "鸡汤" }
+    ]
+  },
+  {
+    col: "L", icons: ["chef-l", "chef-r"],
+    title: { tr: "Anayemekler", en: "Main dishes", ru: "Основные блюда", de: "Hauptgerichte", zh: "主菜" },
+    items: [
+      { tr: "Patlıcan musakka", en: "Eggplant moussaka with minced meat", ru: "Мусака из баклажанов с фаршем", de: "Auberginen-Moussaka mit Hackfleisch", zh: "茄子肉末穆萨卡" },
+      { tr: "Sulu köfte", en: "Meatballs in tomato sauce", ru: "Тефтели в томатном соусе", de: "Fleischbällchen in Tomatensoße", zh: "番茄汁肉丸" },
+      { tr: "Taze fasulye", en: "Stewed green beans", ru: "Тушёная стручковая фасоль", de: "Geschmorte grüne Bohnen", zh: "炖四季豆" },
+      { tr: "Tavuk sote", en: "Sautéed chicken with vegetables", ru: "Курица соте с овощами", de: "Hähnchenpfanne mit Gemüse", zh: "蔬菜炒鸡肉" },
+      { tr: "Karışık kızartma", en: "Mixed fried vegetables", ru: "Ассорти из жареных овощей", de: "Gemischtes frittiertes Gemüse", zh: "什锦炸蔬菜" }
+    ]
+  },
+  {
+    col: "L", icons: ["rice-l", "rice-r"],
+    title: { tr: "Pilavlar", en: "Rice & sides", ru: "Гарниры", de: "Reis & Beilagen", zh: "米饭与配菜" },
+    items: [
+      { tr: "Pirinç pilavı", en: "Rice pilaf", ru: "Рисовый плов", de: "Reis-Pilaw", zh: "大米抓饭" },
+      { tr: "Bulgur pilavı", en: "Bulgur pilaf", ru: "Плов из булгура", de: "Bulgur-Pilaw", zh: "碎小麦抓饭" },
+      { tr: "Beyaz lahanalı havuçlu tarator", en: "Cabbage & carrot salad with yogurt and garlic", ru: "Салат из капусты и моркови с йогуртом и чесноком", de: "Weißkohl-Karotten-Salat mit Joghurt und Knoblauch", zh: "酸奶蒜香卷心菜胡萝卜沙拉" },
+      { tr: "Yoğurt", en: "Yogurt", ru: "Йогурт", de: "Joghurt", zh: "酸奶" }
+    ]
+  },
+  {
+    col: "L", icons: ["cake-l", "cake-r"],
+    title: { tr: "Tatlı", en: "Dessert", ru: "Десерт", de: "Dessert", zh: "甜点" },
+    items: [
+      { tr: "Aşure", en: "Sweet pudding of wheat, beans, dried fruit and nuts", ru: "Сладкий пудинг из пшеницы, бобов, сухофруктов и орехов", de: "Süßer Pudding aus Weizen, Bohnen, Trockenfrüchten und Nüssen", zh: "阿舒尔甜粥（小麦、豆类、干果和坚果）" }
+    ]
+  },
+  {
+    col: "R", icons: ["skewer-l", "skewer-r"],
+    title: { tr: "Izgara çeşitleri", en: "From the grill", ru: "Блюда на гриле", de: "Vom Grill", zh: "烧烤" },
+    items: [
+      { tr: "Ekmek arası tavuk döner", en: "Chicken döner in bread", ru: "Куриный донер в хлебе", de: "Hähnchen-Döner im Brot", zh: "面包夹鸡肉旋转烤肉" },
+      { tr: "Ekmek arası köfte", en: "Grilled meatballs in bread", ru: "Кёфте (котлетки на гриле) в хлебе", de: "Köfte (Hackfleischbällchen) im Brot", zh: "面包夹烤肉丸" },
+      { tr: "Lavaş köfte", en: "Köfte wrap in lavash", ru: "Кёфте в лаваше", de: "Köfte im Lavaş-Wrap", zh: "薄饼卷烤肉丸" },
+      { tr: "Lavaş döner", en: "Döner wrap in lavash", ru: "Донер в лаваше", de: "Döner im Lavaş-Wrap (Dürüm)", zh: "薄饼卷旋转烤肉" },
+      { tr: "Pilav üstü tavuk döner", en: "Chicken döner on rice", ru: "Куриный донер на рисе", de: "Hähnchen-Döner auf Reis", zh: "鸡肉旋转烤肉盖饭" },
+      { tr: "Pilav üstü köfte", en: "Köfte on rice", ru: "Кёфте на рисе", de: "Köfte auf Reis", zh: "烤肉丸盖饭" },
+      { tr: "Patso", en: "Sandwich with fries and sausage", ru: "Булка с картофелем фри и сосиской", de: "Brötchen mit Pommes und Würstchen", zh: "薯条香肠面包" },
+      { tr: "Tost", en: "Toasted sandwich", ru: "Горячий бутерброд (тост)", de: "Toast (überbackenes Sandwich)", zh: "烤三明治" }
+    ]
+  },
+  {
+    col: "R", icons: ["gozleme"],
+    title: { tr: "Gözleme menü", en: "Gözleme", ru: "Гёзлеме", de: "Gözleme", zh: "土耳其薄饼" },
+    note: { en: "Thin stuffed flatbread", ru: "Тонкие лепёшки с начинкой", de: "Dünnes gefülltes Fladenbrot", zh: "夹馅薄饼" },
+    items: [
+      { tr: "Otlu peynirli", en: "With cheese and herbs", ru: "С сыром и зеленью", de: "Mit Käse und Kräutern", zh: "奶酪香草馅", price: 130 },
+      { tr: "Patatesli", en: "With potato", ru: "С картофелем", de: "Mit Kartoffeln", zh: "土豆馅", price: 130 },
+      { tr: "Yumurtalı", en: "With egg", ru: "С яйцом", de: "Mit Ei", zh: "鸡蛋馅", price: 200 },
+      { tr: "Kaşarlı", en: "With kashar cheese", ru: "С сыром кашар", de: "Mit Kaşar-Käse", zh: "卡沙尔奶酪馅", price: 250 },
+      { tr: "Kıymalı", en: "With minced meat", ru: "С мясным фаршем", de: "Mit Hackfleisch", zh: "肉末馅", price: 300 }
+    ]
+  },
+  {
+    col: "R", icons: ["cup-l", "cup-r"], two: true,
+    title: { tr: "İÇECEKLER", en: "Drinks", ru: "Напитки", de: "Getränke", zh: "饮品" },
+    items: [
+      { tr: "Ayran", en: "Salty yogurt drink", ru: "Солёный йогуртовый напиток", de: "Salziges Joghurtgetränk", zh: "咸酸奶饮料" },
+      { tr: "Fusetea", en: "Iced tea", ru: "Холодный чай", de: "Eistee", zh: "冰红茶" },
+      { tr: "Kola", en: "Cola", ru: "Кола", de: "Cola", zh: "可乐" },
+      { tr: "Sprite", en: "Sprite", ru: "Спрайт", de: "Sprite", zh: "雪碧" },
+      { tr: "Fanta", en: "Fanta", ru: "Фанта", de: "Fanta", zh: "芬达" },
+      { tr: "Meyve suyu", en: "Fruit juice", ru: "Фруктовый сок", de: "Fruchtsaft", zh: "果汁" }
+    ]
+  }
+];
+
+const STORE_KEY = "menu-lang";
+const supported = code => LANGS.some(l => l.code === code);
+
+function detectLang() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (fromUrl && supported(fromUrl)) return fromUrl;
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved && supported(saved)) return saved;
+  } catch (e) {}
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (const p of prefs) {
+    const code = String(p).slice(0, 2).toLowerCase();
+    if (supported(code)) return code;
+  }
+  return FALLBACK;
+}
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const img = (name, cls) => {
+  const i = el("img", "ink" + (cls ? " " + cls : ""));
+  i.src = "img/" + name + ".png"; i.alt = "";
+  return i;
+};
+const HEART = '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 21.5C6 16.5 2.2 12.6 2.2 8.2 2.2 5 4.6 2.6 7.6 2.6c2.2 0 4 1.3 5.4 3.4 1.4-2.1 3.2-3.4 5.4-3.4 3 0 5.4 2.4 5.4 5.6 0 4.4-3.8 8.3-10.8 13.3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const divider = () => { const d = el("div", "divider"); d.innerHTML = HEART; return d; };
+
+function render(lang) {
+  const ui = UI[lang];
+  document.documentElement.lang = lang;
+  document.title = "BimBum — " + ui.menu;
+  document.getElementById("menuWord").textContent = ui.menu;
+  const sub = document.getElementById("sub");
+  sub.textContent = ui.sub; sub.hidden = !ui.sub;
+  document.getElementById("lblPhone").textContent = ui.phone;
+  document.getElementById("lblDelivery").textContent = ui.delivery;
+  document.getElementById("bye").textContent = ui.bye;
+
+  for (const b of document.querySelectorAll("#langs button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  }
+
+  const cols = { L: document.getElementById("colL"), R: document.getElementById("colR") };
+  cols.L.replaceChildren(); cols.R.replaceChildren();
+  // на телефоне колонки идут одна под другой — отделяем их сердечком
+  const mobileDivider = divider(); mobileDivider.classList.add("only-mobile");
+  cols.R.append(mobileDivider);
+
+  for (const sec of MENU) {
+    const col = cols[sec.col];
+    if (col.querySelector("section")) col.append(divider());
+    const s = el("section");
+    const h = el("h2");
+    h.append(img(sec.icons[0]), el("span", "t", sec.title[lang] || sec.title.tr));
+    if (sec.icons[1]) h.append(img(sec.icons[1]));
+    s.append(h);
+    if (sec.note && sec.note[lang]) s.append(el("p", "note", sec.note[lang]));
+
+    const ul = el("ul", sec.two ? "two" : null);
+    for (const it of sec.items) {
+      const li = el("li");
+      li.append(img("flower", "fl"));
+      const txt = el("div", "txt");
+      txt.append(el("span", "name", it.tr));
+      const tr = lang !== "tr" && it[lang];
+      if (tr) txt.append(el("span", "tr-sub", tr));
+      li.append(txt);
+      if (it.price) li.append(el("span", "price", "– " + it.price + " TL"));
+      ul.append(li);
+    }
+    s.append(ul);
+    col.append(s);
+  }
+}
+
+function setLang(lang) {
+  try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+  render(lang);
+}
+
+const langsBox = document.getElementById("langs");
+for (const l of LANGS) {
+  const b = el("button");
+  b.type = "button";
+  b.dataset.lang = l.code;
+  b.append(el("span", "flag", l.flag), document.createTextNode(l.label));
+  b.addEventListener("click", () => setLang(l.code));
+  langsBox.append(b);
+}
+
+render(detectLang());
+</script>
+</body>
+</html>
